@@ -1,0 +1,75 @@
+<!doctype html>
+<html
+  lang="id"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('anggota', ${anggota.id == null ? 'Tambah Anggota' : 'Edit Anggota'}, 'Lengkapi informasi anggota perpustakaan.', ~{::content})}"
+>
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <form
+        class="panel form-panel"
+        th:object="${anggota}"
+        th:action="${anggota.id == null ? '/anggota/simpan' : '/anggota/' + anggota.id + '/simpan'}"
+        method="post"
+      >
+        <div class="form-intro">
+          <span class="form-symbol peach">♧</span>
+          <div>
+            <h3>Informasi anggota</h3>
+            <p>Kolom dengan tanda <em>*</em> wajib diisi.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label
+            >Nomor anggota <em>*</em
+            ><input
+              type="text"
+              th:field="*{nomorAnggota}"
+              maxlength="20"
+              placeholder="Contoh: AG-2025-001"
+              required /></label
+          ><label
+            >Nama lengkap <em>*</em
+            ><input
+              type="text"
+              th:field="*{nama}"
+              maxlength="100"
+              placeholder="Nama lengkap anggota"
+              required /></label
+          ><label
+            >Email <em>*</em
+            ><input
+              type="email"
+              th:field="*{email}"
+              maxlength="100"
+              placeholder="nama@email.com"
+              required /></label
+          ><label
+            >Nomor telepon<input
+              type="tel"
+              th:field="*{noTelepon}"
+              maxlength="20"
+              placeholder="08xxxxxxxxxx" /></label
+          ><label
+            >Tanggal daftar<input
+              type="date"
+              th:field="*{tanggalDaftar}" /></label
+          ><label class="full-width"
+            >Alamat<input
+              type="text"
+              th:field="*{alamat}"
+              maxlength="255"
+              placeholder="Alamat tempat tinggal"
+          /></label>
+        </div>
+        <div class="form-actions">
+          <a class="button button-quiet" th:href="@{/anggota}">Batal</a
+          ><button type="submit" class="button button-primary">
+            Simpan anggota <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

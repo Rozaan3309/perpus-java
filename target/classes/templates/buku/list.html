@@ -1,0 +1,97 @@
+<!doctype html>
+<html
+  lang="id"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('buku', 'Koleksi Buku', 'Atur dan telusuri semua koleksi buku perpustakaan.', ~{::content})}"
+>
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel">
+        <div class="toolbar">
+          <form class="search-form" th:action="@{/buku}" method="get">
+            <span>⌕</span
+            ><input
+              type="search"
+              name="q"
+              placeholder="Cari judul, penulis, atau ISBN..."
+              th:value="${q}"
+            /><button type="submit">Cari</button>
+          </form>
+          <a class="button button-primary" th:href="@{/buku/tambah}"
+            ><span>＋</span> Tambah buku</a
+          >
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>JUDUL BUKU</th>
+                <th>ISBN</th>
+                <th>PENULIS</th>
+                <th>PENERBIT</th>
+                <th>TAHUN</th>
+                <th>STOK</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="buku : ${bukuList}">
+                <td>
+                  <div class="book-cell">
+                    <span class="book-cover">▤</span
+                    ><strong th:text="${buku.judul}">Judul</strong>
+                  </div>
+                </td>
+                <td class="muted" th:text="${buku.isbn}">ISBN</td>
+                <td th:text="${buku.penulis}">Penulis</td>
+                <td th:text="${buku.penerbit ?: '-'}">Penerbit</td>
+                <td th:text="${buku.tahunTerbit ?: '-'}">2024</td>
+                <td>
+                  <span class="stock-badge" th:text="${buku.stok} + ' tersedia'"
+                    >0 tersedia</span
+                  >
+                </td>
+                <td>
+                  <div class="actions">
+                    <a
+                      class="icon-button"
+                      title="Edit"
+                      th:href="@{/buku/{id}/edit(id=${buku.id})}"
+                      >✎</a
+                    >
+                    <form
+                      th:action="@{/buku/{id}/hapus(id=${buku.id})}"
+                      method="post"
+                      onsubmit="return confirm('Hapus buku ini?');"
+                    >
+                      <button
+                        class="icon-button danger"
+                        title="Hapus"
+                        type="submit"
+                      >
+                        ⌫
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(bukuList)}">
+                <td colspan="7" class="empty-state">
+                  Tidak ada buku yang cocok. Tambahkan buku baru atau ubah kata
+                  pencarian.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span
+            >Menampilkan <b th:text="${#lists.size(bukuList)}">0</b> buku</span
+          ><span class="footer-dot">●</span> Data tersimpan di perpustakaan
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

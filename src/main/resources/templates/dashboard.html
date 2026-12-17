@@ -1,0 +1,121 @@
+<!doctype html>
+<html
+  lang="id"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('dashboard', 'Dashboard', 'Pantau ringkasan perpustakaan Anda hari ini.', ~{::content})}"
+>
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div class="welcome-banner">
+        <div>
+          <span class="banner-kicker">SELAMAT DATANG KEMBALI</span>
+          <h2>
+            Perpustakaan yang tertata,<br />pengalaman membaca yang bermakna.
+          </h2>
+          <p>Kelola koleksi, anggota, dan pustakawan dari satu dashboard.</p>
+          <a class="button button-light" th:href="@{/buku}"
+            >Jelajahi koleksi <span>→</span></a
+          >
+        </div>
+        <div class="banner-art">
+          <div class="sun"></div>
+          <div class="book-stack"><i></i><i></i><i></i><i></i></div>
+          <div class="plant">♣</div>
+        </div>
+        <span class="banner-orbit"></span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total koleksi buku</span
+            ><span class="stat-icon indigo">▤</span>
+          </div>
+          <div class="stat-value" th:text="${jumlahBuku}">0</div>
+          <div class="stat-note">Judul buku terdaftar</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Stok tersedia</span><span class="stat-icon mint">▣</span>
+          </div>
+          <div class="stat-value" th:text="${totalStok}">0</div>
+          <div class="stat-note">Eksemplar dalam koleksi</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Anggota aktif</span><span class="stat-icon peach">♧</span>
+          </div>
+          <div class="stat-value" th:text="${jumlahAnggota}">0</div>
+          <div class="stat-note">Terdaftar di perpustakaan</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Pustakawan</span><span class="stat-icon yellow">♙</span>
+          </div>
+          <div class="stat-value" th:text="${jumlahPustakawan}">0</div>
+          <div class="stat-note">Pengelola perpustakaan</div>
+        </article>
+      </div>
+      <section class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Koleksi buku</h3>
+            <p>Beberapa buku dari koleksi perpustakaan.</p>
+          </div>
+          <a class="text-link" th:href="@{/buku}">Lihat semua <span>→</span></a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>JUDUL BUKU</th>
+                <th>PENULIS</th>
+                <th>ISBN</th>
+                <th>TAHUN</th>
+                <th>STOK</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="buku : ${bukuTerbaru}">
+                <td>
+                  <div class="book-cell">
+                    <span class="book-cover">▤</span
+                    ><strong th:text="${buku.judul}">Judul buku</strong>
+                  </div>
+                </td>
+                <td th:text="${buku.penulis}">Penulis</td>
+                <td class="muted" th:text="${buku.isbn}">ISBN</td>
+                <td th:text="${buku.tahunTerbit}">2024</td>
+                <td>
+                  <span class="stock-badge" th:text="${buku.stok} + ' tersedia'"
+                    >0 tersedia</span
+                  >
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(bukuTerbaru)}">
+                <td colspan="5" class="empty-state">
+                  Belum ada data buku. Mulai dengan menambahkan koleksi pertama
+                  Anda.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="quick-links">
+        <a th:href="@{/buku/tambah}"
+          ><span class="quick-icon">＋</span
+          ><span
+            ><strong>Tambah buku baru</strong
+            ><small>Perluas koleksi perpustakaan</small></span
+          ><b>→</b></a
+        ><a th:href="@{/anggota/tambah}"
+          ><span class="quick-icon violet">♧</span
+          ><span
+            ><strong>Daftarkan anggota</strong
+            ><small>Sambut pembaca baru</small></span
+          ><b>→</b></a
+        >
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html
+  lang="id"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('buku', ${buku.id == null ? 'Tambah Buku' : 'Edit Buku'}, 'Lengkapi informasi buku di bawah ini.', ~{::content})}"
+>
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <form
+        class="panel form-panel"
+        th:object="${buku}"
+        th:action="${buku.id == null ? '/buku/simpan' : '/buku/' + buku.id + '/simpan'}"
+        method="post"
+      >
+        <div class="form-intro">
+          <span class="form-symbol">▤</span>
+          <div>
+            <h3>Informasi buku</h3>
+            <p>Kolom dengan tanda <em>*</em> wajib diisi.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label
+            >ISBN <em>*</em
+            ><input
+              type="text"
+              th:field="*{isbn}"
+              maxlength="30"
+              placeholder="Contoh: 978-602-..."
+              required /></label
+          ><label
+            >Judul buku <em>*</em
+            ><input
+              type="text"
+              th:field="*{judul}"
+              maxlength="200"
+              placeholder="Masukkan judul buku"
+              required /></label
+          ><label
+            >Penulis <em>*</em
+            ><input
+              type="text"
+              th:field="*{penulis}"
+              maxlength="100"
+              placeholder="Nama penulis"
+              required /></label
+          ><label
+            >Penerbit<input
+              type="text"
+              th:field="*{penerbit}"
+              maxlength="100"
+              placeholder="Nama penerbit" /></label
+          ><label
+            >Tahun terbit <em>*</em
+            ><input
+              type="number"
+              th:field="*{tahunTerbit}"
+              min="1"
+              placeholder="2024"
+              required /></label
+          ><label
+            >Jumlah stok <em>*</em
+            ><input
+              type="number"
+              th:field="*{stok}"
+              min="0"
+              placeholder="0"
+              required
+          /></label>
+        </div>
+        <div class="form-actions">
+          <a class="button button-quiet" th:href="@{/buku}">Batal</a
+          ><button type="submit" class="button button-primary">
+            Simpan buku <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
