@@ -8,12 +8,15 @@ import org.springframework.stereotype.Service;
 import perpusromi.entity.Buku;
 import perpusromi.exception.ServiceException;
 import perpusromi.repository.BukuRepository;
+import perpusromi.repository.PeminjamanRepository;
 
 @Service
 public class BukuService {
 
     @Autowired
     private BukuRepository bukuRepository;
+    @Autowired
+    private PeminjamanRepository peminjamanRepository;
 
     public Buku add(Buku buku) {
         validasi(buku);
@@ -44,6 +47,8 @@ public class BukuService {
 
     public void deleteById(Long id) {
         Buku buku = getById(id);
+        if (peminjamanRepository.existsByBukuId(id))
+            throw new ServiceException("Buku tidak dapat dihapus karena masih dipakai transaksi peminjaman");
         bukuRepository.delete(buku);
     }
 
