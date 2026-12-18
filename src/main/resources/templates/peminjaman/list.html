@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('peminjaman', 'Peminjaman', 'Catat peminjaman dan pantau batas pengembalian.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel list-panel">
+        <div class="toolbar"><div class="list-summary"><strong>Daftar peminjaman</strong><small>Transaksi buku anggota</small></div>
+          <a class="button button-primary" th:href="@{/peminjaman/tambah}">＋ Catat peminjaman</a></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>NOMOR</th><th>ANGGOTA</th><th>BUKU</th><th>PUSTAKAWAN</th><th>TANGGAL PINJAM</th><th>JATUH TEMPO</th><th>STATUS</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr th:each="peminjaman : ${peminjamanList}">
+                <td><span class="id-badge" th:text="${peminjaman.nomorPeminjaman}">PJM</span></td>
+                <td th:text="${peminjaman.anggota.nama}">Anggota</td><td th:text="${peminjaman.buku.judul}">Buku</td>
+                <td th:text="${peminjaman.pustakawan.nama}">Pustakawan</td><td th:text="${peminjaman.tanggalPinjam}">Tanggal</td>
+                <td th:text="${peminjaman.tanggalJatuhTempo}">Tanggal</td><td><span class="stock-badge" th:text="${peminjaman.status}">STATUS</span></td>
+                <td><div class="actions">
+                  <a th:if="${peminjaman.status == 'DIPINJAM'}" class="icon-button" title="Ubah" th:href="@{/peminjaman/{id}/edit(id=${peminjaman.id})}">✎</a>
+                  <form method="post" th:action="@{/peminjaman/{id}/hapus(id=${peminjaman.id})}"><button class="icon-button danger" type="submit" title="Hapus">×</button></form>
+                </div></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(peminjamanList)}"><td colspan="8" class="empty-state">Belum ada data peminjaman.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><b th:text="${peminjamanList.size()}">0</b> transaksi peminjaman</div>
+      </section>
+    </div>
+  </body>
+</html>

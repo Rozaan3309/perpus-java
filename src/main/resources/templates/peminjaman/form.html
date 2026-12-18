@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('peminjaman', 'Peminjaman', 'Lengkapi informasi transaksi peminjaman.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel form-panel">
+        <div class="form-intro"><span class="form-symbol">⇢</span><div>
+          <h3 th:text="${peminjaman.id == null ? 'Catat peminjaman' : 'Ubah peminjaman'}">Catat peminjaman</h3>
+          <p>Stok buku akan diperbarui saat transaksi disimpan.</p>
+        </div></div>
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${peminjaman}">
+          <label th:if="${peminjaman.id == null}">Anggota <em>*</em>
+            <select th:field="*{anggota.id}" required>
+              <option value="">Pilih anggota</option>
+              <option th:each="anggota : ${anggotaList}" th:value="${anggota.id}" th:text="|${anggota.nomorAnggota} — ${anggota.nama}|"></option>
+            </select>
+          </label>
+          <label th:if="${peminjaman.id == null}">Buku <em>*</em>
+            <select th:field="*{buku.id}" required>
+              <option value="">Pilih buku</option>
+              <option th:each="buku : ${bukuList}" th:value="${buku.id}" th:text="|${buku.judul} (stok ${buku.stok})|"></option>
+            </select>
+          </label>
+          <div th:if="${peminjaman.id != null}" class="full-width">
+            <p><strong th:text="${peminjaman.nomorPeminjaman}">Nomor</strong> · <span th:text="${peminjaman.anggota.nama}">Anggota</span> · <span th:text="${peminjaman.buku.judul}">Buku</span></p>
+          </div>
+          <label>Pustakawan <em>*</em>
+            <select th:field="*{pustakawan.id}" required>
+              <option value="">Pilih pustakawan</option>
+              <option th:each="pustakawan : ${pustakawanList}" th:value="${pustakawan.id}" th:text="|${pustakawan.nik} — ${pustakawan.nama}|"></option>
+            </select>
+          </label>
+          <label>Tanggal jatuh tempo <em>*</em><input type="date" th:field="*{tanggalJatuhTempo}" required /></label>
+          <div class="form-actions full-width"><a class="button button-quiet" th:href="@{/peminjaman}">Batal</a>
+            <button type="submit" class="button button-primary">Simpan</button></div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

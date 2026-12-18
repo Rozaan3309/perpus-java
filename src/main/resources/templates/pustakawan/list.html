@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('pustakawan', 'Pustakawan', 'Kelola data pengelola perpustakaan.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel list-panel">
+        <div class="toolbar"><div class="list-summary"><strong>Daftar pustakawan</strong><small>Pengelola perpustakaan</small></div>
+          <a class="button button-primary" th:href="@{/pustakawan/tambah}">＋ Tambah pustakawan</a></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>NIK</th><th>NAMA</th><th>BAGIAN</th><th>SUBBAGIAN</th><th>TELEPON</th><th>EMAIL</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr th:each="pustakawan : ${pustakawanList}">
+                <td><span class="id-badge" th:text="${pustakawan.nik}">NIK</span></td><td><strong th:text="${pustakawan.nama}">Nama</strong></td>
+                <td th:text="${pustakawan.bagian}">Bagian</td><td th:text="${pustakawan.subBagian}">Subbagian</td>
+                <td th:text="${pustakawan.noTelepon}">Telepon</td><td th:text="${pustakawan.email}">Email</td>
+                <td><div class="actions">
+                  <a class="icon-button" title="Ubah" th:href="@{/pustakawan/{id}/edit(id=${pustakawan.id})}">✎</a>
+                  <form method="post" th:action="@{/pustakawan/{id}/hapus(id=${pustakawan.id})}"><button class="icon-button danger" type="submit" title="Hapus">×</button></form>
+                </div></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(pustakawanList)}"><td colspan="7" class="empty-state">Belum ada data pustakawan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><b th:text="${pustakawanList.size()}">0</b> pustakawan terdaftar</div>
+      </section>
+    </div>
+  </body>
+</html>

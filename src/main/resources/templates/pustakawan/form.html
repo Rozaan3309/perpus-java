@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('pustakawan', 'Pustakawan', 'Lengkapi informasi pustakawan.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel form-panel">
+        <div class="form-intro"><span class="form-symbol">♙</span><div>
+          <h3 th:text="${pustakawan.id == null ? 'Tambah pustakawan' : 'Ubah pustakawan'}">Tambah pustakawan</h3><p>Informasi pengelola perpustakaan.</p>
+        </div></div>
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${pustakawan}">
+          <label>NIK <em>*</em><input type="text" th:field="*{nik}" required /></label>
+          <label>Nama lengkap <em>*</em><input type="text" th:field="*{nama}" required /></label>
+          <label>Bagian <em>*</em><input type="text" th:field="*{bagian}" required /></label>
+          <label>Subbagian<input type="text" th:field="*{subBagian}" /></label>
+          <label>Nomor telepon<input type="text" th:field="*{noTelepon}" /></label>
+          <label>Email<input type="email" th:field="*{email}" /></label>
+          <div class="form-actions full-width"><a class="button button-quiet" th:href="@{/pustakawan}">Batal</a>
+            <button type="submit" class="button button-primary">Simpan</button></div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

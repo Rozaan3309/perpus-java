@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('anggota', 'Anggota', 'Kelola data anggota perpustakaan.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel list-panel">
+        <div class="toolbar"><div class="list-summary"><strong>Daftar anggota</strong><small>Data anggota perpustakaan</small></div>
+          <a class="button button-primary" th:href="@{/anggota/tambah}">＋ Tambah anggota</a></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>NOMOR ANGGOTA</th><th>NAMA</th><th>EMAIL</th><th>TELEPON</th><th>TANGGAL DAFTAR</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr th:each="anggota : ${anggotaList}">
+                <td><span class="id-badge" th:text="${anggota.nomorAnggota}">AGT-0001</span></td>
+                <td><strong th:text="${anggota.nama}">Nama</strong></td><td th:text="${anggota.email}">Email</td>
+                <td th:text="${anggota.noTelepon}">Telepon</td><td th:text="${anggota.tanggalDaftar}">Tanggal</td>
+                <td><div class="actions">
+                  <a class="icon-button" title="Ubah" th:href="@{/anggota/{id}/edit(id=${anggota.id})}">✎</a>
+                  <form method="post" th:action="@{/anggota/{id}/hapus(id=${anggota.id})}"><button class="icon-button danger" type="submit" title="Hapus">×</button></form>
+                </div></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(anggotaList)}"><td colspan="6" class="empty-state">Belum ada data anggota.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><b th:text="${anggotaList.size()}">0</b> anggota terdaftar</div>
+      </section>
+    </div>
+  </body>
+</html>
