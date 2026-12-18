@@ -208,7 +208,10 @@ body {
   padding: 36px 42px 55px;
 }
 .page-heading {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
 }
 .eyebrow {
   font-size: 9px;
@@ -223,7 +226,7 @@ body {
   margin: 0;
   color: #242744;
 }
-.page-heading > p {
+.page-heading p {
   margin: 7px 0 24px;
   color: #888ba0;
   font-size: 12px;
@@ -760,6 +763,20 @@ label em {
 .form-grid input::placeholder {
   color: #b6b7c3;
 }
+.form-grid select {
+  height: 39px;
+  border: 1px solid #e8e8f0;
+  border-radius: 7px;
+  padding: 0 11px;
+  outline: none;
+  font: 11px "DM Sans";
+  color: var(--ink);
+  background: #fff;
+}
+.form-grid select:focus {
+  border-color: #9c94ef;
+  box-shadow: 0 0 0 3px #6156d910;
+}
 .full-width {
   grid-column: 1/-1;
 }
@@ -786,6 +803,29 @@ label em {
   background: #fff0ef;
   color: #af514c;
   border: 1px solid #f7ddda;
+}
+.editor-panel {
+  margin-bottom: 15px;
+}
+.page-action {
+  flex: 0 0 auto;
+  padding-top: 20px;
+}
+.editor-panel .form-actions {
+  grid-column: 1/-1;
+}
+.list-panel .toolbar {
+  min-height: 67px;
+}
+.actions {
+  white-space: nowrap;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #6156d955;
+  outline-offset: 2px;
 }
 @media (max-width: 1050px) {
   .page-content {
@@ -842,6 +882,14 @@ label em {
   }
   .page-heading h1 {
     font-size: 23px;
+  }
+  .page-heading {
+    flex-direction: column;
+    gap: 0;
+  }
+  .page-action {
+    padding-top: 0;
+    margin-bottom: 16px;
   }
   .welcome-banner {
     height: auto;
