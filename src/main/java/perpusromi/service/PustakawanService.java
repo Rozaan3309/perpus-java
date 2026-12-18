@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import perpusromi.entity.Pustakawan;
 import perpusromi.exception.ServiceException;
+import perpusromi.repository.PeminjamanRepository;
+import perpusromi.repository.PengembalianRepository;
 import perpusromi.repository.PustakawanRepository;
 
 @Service
@@ -14,6 +16,10 @@ public class PustakawanService {
 
     @Autowired
     private PustakawanRepository pustakawanRepository;
+    @Autowired
+    private PeminjamanRepository peminjamanRepository;
+    @Autowired
+    private PengembalianRepository pengembalianRepository;
 
     public Pustakawan add(Pustakawan pustakawan) {
         validasi(pustakawan);
@@ -44,6 +50,8 @@ public class PustakawanService {
 
     public void deleteById(Long id) {
         Pustakawan pustakawan = getById(id);
+        if (peminjamanRepository.existsByPustakawanId(id) || pengembalianRepository.existsByPustakawanId(id))
+            throw new ServiceException("Pustakawan tidak dapat dihapus karena masih dipakai transaksi");
         pustakawanRepository.delete(pustakawan);
     }
 

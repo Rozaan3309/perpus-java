@@ -9,12 +9,15 @@ import org.springframework.stereotype.Service;
 import perpusromi.entity.Anggota;
 import perpusromi.exception.ServiceException;
 import perpusromi.repository.AnggotaRepository;
+import perpusromi.repository.PeminjamanRepository;
 
 @Service
 public class AnggotaService {
 
     @Autowired
     private AnggotaRepository anggotaRepository;
+    @Autowired
+    private PeminjamanRepository peminjamanRepository;
 
     public Anggota add(Anggota anggota) {
         validasi(anggota);
@@ -50,6 +53,8 @@ public class AnggotaService {
 
     public void deleteById(Long id) {
         Anggota anggota = getById(id);
+        if (peminjamanRepository.existsByAnggotaId(id))
+            throw new ServiceException("Anggota tidak dapat dihapus karena masih dipakai transaksi peminjaman");
         anggotaRepository.delete(anggota);
     }
 
