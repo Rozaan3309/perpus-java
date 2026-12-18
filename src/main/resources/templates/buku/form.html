@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('buku', 'Koleksi Buku', 'Lengkapi informasi buku.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel form-panel">
+        <div class="form-intro"><span class="form-symbol">▤</span><div>
+          <h3 th:text="${buku.id == null ? 'Tambah buku' : 'Ubah buku'}">Tambah buku</h3><p>Informasi koleksi buku perpustakaan.</p>
+        </div></div>
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${buku}">
+          <label>ISBN <em>*</em><input type="text" th:field="*{isbn}" required /></label>
+          <label>Judul buku <em>*</em><input type="text" th:field="*{judul}" required /></label>
+          <label>Penulis <em>*</em><input type="text" th:field="*{penulis}" required /></label>
+          <label>Penerbit<input type="text" th:field="*{penerbit}" /></label>
+          <label>Tahun terbit <em>*</em><input type="number" min="1" th:field="*{tahunTerbit}" required /></label>
+          <label>Stok <em>*</em><input type="number" min="0" th:field="*{stok}" required /></label>
+          <div class="form-actions full-width"><a class="button button-quiet" th:href="@{/buku}">Batal</a>
+            <button type="submit" class="button button-primary">Simpan</button></div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

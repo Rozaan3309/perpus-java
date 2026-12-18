@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('buku', 'Koleksi Buku', 'Kelola koleksi dan ketersediaan buku.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel list-panel">
+        <div class="toolbar">
+          <form class="search-form" method="get" th:action="@{/buku}"><span>⌕</span>
+            <input name="q" type="search" placeholder="Cari judul, penulis, ISBN..." th:value="${q}" />
+            <button type="submit">Cari</button>
+          </form>
+          <a class="button button-primary" th:href="@{/buku/tambah}">＋ Tambah buku</a>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ISBN</th><th>JUDUL BUKU</th><th>PENULIS</th><th>PENERBIT</th><th>TAHUN</th><th>STOK</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr th:each="buku : ${bukuList}">
+                <td th:text="${buku.isbn}">ISBN</td><td><strong th:text="${buku.judul}">Judul</strong></td>
+                <td th:text="${buku.penulis}">Penulis</td><td th:text="${buku.penerbit}">Penerbit</td>
+                <td th:text="${buku.tahunTerbit}">2024</td><td><span class="stock-badge" th:text="${buku.stok} + ' tersedia'">0 tersedia</span></td>
+                <td><div class="actions">
+                  <a class="icon-button" title="Ubah" th:href="@{/buku/{id}/edit(id=${buku.id})}">✎</a>
+                  <form method="post" th:action="@{/buku/{id}/hapus(id=${buku.id})}"><button class="icon-button danger" type="submit" title="Hapus">×</button></form>
+                </div></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(bukuList)}"><td colspan="7" class="empty-state">Belum ada data buku.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><b th:text="${bukuList.size()}">0</b> buku terdaftar</div>
+      </section>
+    </div>
+  </body>
+</html>

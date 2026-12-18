@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('pengembalian', 'Pengembalian', 'Lengkapi informasi transaksi pengembalian.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body form-page">
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel form-panel">
+        <div class="form-intro"><span class="form-symbol">⇠</span><div>
+          <h3 th:text="${pengembalian.id == null ? 'Catat pengembalian' : 'Ubah pengembalian'}">Catat pengembalian</h3>
+          <p>Denda dihitung otomatis berdasarkan tanggal jatuh tempo.</p>
+        </div></div>
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${pengembalian}">
+          <label th:if="${pengembalian.id == null}" class="full-width">Peminjaman aktif <em>*</em>
+            <select th:field="*{peminjaman.id}" required>
+              <option value="">Pilih peminjaman</option>
+              <option th:each="peminjaman : ${peminjamanList}" th:value="${peminjaman.id}"
+                th:text="|${peminjaman.nomorPeminjaman} — ${peminjaman.anggota.nama} / ${peminjaman.buku.judul}|"></option>
+            </select>
+          </label>
+          <div th:if="${pengembalian.id != null}" class="full-width">
+            <p><strong th:text="${pengembalian.nomorPengembalian}">Nomor</strong> · <span th:text="${pengembalian.peminjaman.nomorPeminjaman}">Peminjaman</span> · <span th:text="${pengembalian.buku.judul}">Buku</span></p>
+          </div>
+          <label class="full-width">Pustakawan <em>*</em>
+            <select th:field="*{pustakawan.id}" required>
+              <option value="">Pilih pustakawan</option>
+              <option th:each="pustakawan : ${pustakawanList}" th:value="${pustakawan.id}" th:text="|${pustakawan.nik} — ${pustakawan.nama}|"></option>
+            </select>
+          </label>
+          <div class="form-actions full-width"><a class="button button-quiet" th:href="@{/pengembalian}">Batal</a>
+            <button type="submit" class="button button-primary">Simpan</button></div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

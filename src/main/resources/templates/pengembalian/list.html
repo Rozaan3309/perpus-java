@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell('pengembalian', 'Pengembalian', 'Catat pengembalian dan informasi denda.', ~{::content})}">
+  <body>
+    <div th:fragment="content" class="content-body">
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <section class="panel list-panel">
+        <div class="toolbar"><div class="list-summary"><strong>Daftar pengembalian</strong><small>Transaksi buku yang dikembalikan</small></div>
+          <a class="button button-primary" th:href="@{/pengembalian/tambah}">＋ Catat pengembalian</a></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>NOMOR</th><th>PEMINJAMAN</th><th>ANGGOTA</th><th>BUKU</th><th>PUSTAKAWAN</th><th>TANGGAL KEMBALI</th><th>STATUS</th><th>DENDA</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr th:each="pengembalian : ${pengembalianList}">
+                <td><span class="id-badge" th:text="${pengembalian.nomorPengembalian}">KMB</span></td>
+                <td th:text="${pengembalian.peminjaman.nomorPeminjaman}">PJM</td><td th:text="${pengembalian.anggota.nama}">Anggota</td>
+                <td th:text="${pengembalian.buku.judul}">Buku</td><td th:text="${pengembalian.pustakawan.nama}">Pustakawan</td>
+                <td th:text="${pengembalian.tanggalPengembalian}">Tanggal</td><td><span class="stock-badge" th:text="${pengembalian.status}">STATUS</span></td>
+                <td th:text="${pengembalian.denda == null ? 0 : pengembalian.denda}">0</td>
+                <td><div class="actions">
+                  <a class="icon-button" title="Ubah" th:href="@{/pengembalian/{id}/edit(id=${pengembalian.id})}">✎</a>
+                  <form method="post" th:action="@{/pengembalian/{id}/hapus(id=${pengembalian.id})}"><button class="icon-button danger" type="submit" title="Batalkan">×</button></form>
+                </div></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(pengembalianList)}"><td colspan="9" class="empty-state">Belum ada data pengembalian.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><b th:text="${pengembalianList.size()}">0</b> transaksi pengembalian</div>
+      </section>
+    </div>
+  </body>
+</html>
